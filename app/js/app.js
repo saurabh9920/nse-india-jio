@@ -475,6 +475,8 @@
       html +=
         '<div class="option-item' +
         (i === state.optionsIndex ? ' focused' : '') +
+        '" data-opt-idx="' +
+        i +
         '">' +
         escHtml(opts[i].label) +
         '</div>';
@@ -699,8 +701,30 @@
     render();
   }
 
+  function isConfirmKey(e) {
+    var key = e.key;
+    return (
+      key === 'Enter' ||
+      key === 'Accept' ||
+      key === 'Select' ||
+      key === 'Ok' ||
+      e.keyCode === 13
+    );
+  }
+
+  function findDataAttr(node, attr) {
+    while (node && node !== doc) {
+      if (node.getAttribute && node.getAttribute(attr) !== null) {
+        return node.getAttribute(attr);
+      }
+      node = node.parentNode;
+    }
+    return null;
+  }
+
   function handleKeyDown(e) {
     var key = e.key;
+    var enterPressed = isConfirmKey(e);
     global.NseApi.emitDebug('key', { key: key, code: e.code || '' });
 
     if (key === 'SoftLeft' || key === 'F1') {
@@ -740,7 +764,7 @@
         e.preventDefault();
         state.optionsIndex = (state.optionsIndex - 1 + opts.length) % opts.length;
         renderOptionsMenu();
-      } else if (key === 'Enter') {
+      } else if (enterPressed) {
         e.preventDefault();
         executeOption(opts[state.optionsIndex].id);
       }
@@ -823,7 +847,7 @@
       return;
     }
 
-    if (key === 'Enter') {
+    if (enterPressed) {
       if (inSearchInput) {
         doc.activeElement.blur();
         return;
@@ -834,6 +858,29 @@
   }
 
   doc.addEventListener('keydown', handleKeyDown);
+
+  el.tabContent.addEventListener('click', function (e) {
+    var idxStr = findDataAttr(e.target, 'data-idx');
+    if (idxStr !== null) {
+      var idx = Number(idxStr);
+      if (!isNaN(idx)) {
+        state.focusIndex = idx;
+        openSelected();
+      }
+    }
+  });
+
+  el.optionsList.addEventListener('click', function (e) {
+    var optIdxStr = findDataAttr(e.target, 'data-opt-idx');
+    if (optIdxStr !== null) {
+      var opts = getOptionsItems();
+      var optIdx = Number(optIdxStr);
+      if (opts[optIdx]) {
+        state.optionsIndex = optIdx;
+        executeOption(opts[optIdx].id);
+      }
+    }
+  });
 
   for (var t = 0; t < el.tabs.length; t++) {
     (function (idx) {
@@ -846,6 +893,18 @@
     })(t);
   }
   el.softLeft.addEventListener('click', handleSoftLeft);
+  el.softCenter.addEventListener('click', function () {
+    if (state.optionsOpen) {
+      var opts = getOptionsItems();
+      if (opts[state.optionsIndex]) {
+        executeOption(opts[state.optionsIndex].id);
+      }
+      return;
+    }
+    if (!state.detailItem) {
+      openSelected();
+    }
+  });
   el.softRight.addEventListener('click', handleSoftRight);
 
   global.addEventListener('message', function (event) {
