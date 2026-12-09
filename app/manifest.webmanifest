@@ -1,0 +1,30 @@
+{
+  "name": "NSE India",
+  "short_name": "NSE India",
+  "description": "Track NIFTY 50, Bank Nifty, Top Gainers, Losers & Watchlist on KaiOS.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0b2447",
+  "background_color": "#071324",
+  "icons": [
+    {
+      "src": "/icons/icon56.png",
+      "sizes": "56x56",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon112.png",
+      "sizes": "112x112",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ],
+  "kaios": {
+    "version": "3.0"
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172B" />
+  <title>NSE India - Live Markets</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Status Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="brand-logo">NSE</span>
+        <span class="brand-sub">INDIA</span>
+      </div>
+      <div class="header-right">
+        <span id="market-status-badge" class="badge badge-closed">--</span>
+        <span id="ws-badge" class="badge badge-ws-off"><span class="ws-dot"></span>LIVE</span>
+      </div>
+    </header>
+
+    <!-- Tab Bar -->
+    <nav id="tab-bar" class="tab-bar" aria-label="Primary Tabs">
+      <div class="tab active" data-tab="indices">1.Indices</div>
+      <div class="tab" data-tab="movers">2.Movers</div>
+      <div class="tab" data-tab="watchlist">3.Watch</div>
+      <div class="tab" data-tab="search">4.Search</div>
+    </nav>
+
+    <!-- Main Content Viewport -->
+    <main id="viewport" class="viewport">
+      <section id="tab-content" class="tab-content"></section>
+      <section id="detail-view" class="detail-view hidden"></section>
+
+      <!-- Options Menu Overlay -->
+      <section id="options-menu" class="modal-overlay hidden">
+        <div class="modal-sheet">
+          <div class="modal-title">NSE Options</div>
+          <div id="options-list" class="options-list"></div>
+        </div>
+      </section>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <!-- KaiOS 3-part Softkey Bar -->
+    <footer class="softkey-bar">
+      <div id="softkey-left" class="softkey softkey-left">Refresh</div>
+      <div id="softkey-center" class="softkey softkey-center">OPEN</div>
+      <div id="softkey-right" class="softkey softkey-right">Options</div>
+    </footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

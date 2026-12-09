@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "name": "NSE India",
+  "description": "Live NSE India Indices, NIFTY 50, Top Gainers/Losers, Stock Quotes & Watchlist for JioPhone / KaiOS.",
+  "launch_path": "/index.html",
+  "icons": {
+    "56": "/icons/icon56.png",
+    "112": "/icons/icon112.png",
+    "128": "/icons/icon128.png"
+  },
+  "developer": {
+    "name": "NSE KaiOS Dev",
+    "url": "https://www.nseindia.com"
+  },
+  "type": "privileged",
+  "permissions": {
+    "systemXHR": {
+      "description": "Required to fetch live NSE India market data"
+    }
+  },
+  "installs_allowed_from": [
+    "*"
+  ],
+  "default_locale": "en-US",
+  "locales": {
+    "en-US": {
+      "name": "NSE India",
+      "subtitle": "NIFTY 50 & Live Stocks",
+      "description": "Track NIFTY 50, SENSEX/Bank Nifty, Top Gainers, Losers & Watchlist on JioPhone."
+    }
+  },
+  "orientation": "portrait",
+  "theme_color": "#0b2447",
+  "cursor": false
+}

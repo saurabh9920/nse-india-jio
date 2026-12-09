@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JioPhone / KaiOS Emulator &amp; Debugger — NSE India</title>
+  <link rel="stylesheet" href="emulator.css" />
+</head>
+<body>
+  <div class="workbench">
+    <!-- Left: JioPhone Hardware Shell -->
+    <div class="device-column">
+      <div class="device-toolbar">
+        <label>
+          Device:
+          <select id="device-mode">
+            <option value="240x320" selected>JioPhone (240x320)</option>
+            <option value="320x240">JioPhone 2 (320x240)</option>
+          </select>
+        </label>
+        <label>
+          Scale:
+          <select id="device-scale">
+            <option value="1">1x</option>
+            <option value="1.25" selected>1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="jiophone-chassis" class="jiophone-chassis">
+        <div class="speaker-grill"></div>
+        <div class="brand-logo">JioPhone • KaiOS 2.5</div>
+
+        <div id="screen-bezel" class="screen-bezel">
+          <iframe
+            id="app-frame"
+            src="/app/index.html"
+            title="NSE India KaiOS App"
+          ></iframe>
+        </div>
+
+        <!-- Physical Keypad -->
+        <div class="keypad">
+          <div class="nav-cluster">
+            <button class="key softkey-btn" data-key="SoftLeft" title="SoftLeft (F1)">L</button>
+            <div class="dpad">
+              <button class="dpad-btn dpad-up" data-key="ArrowUp" title="Up">▲</button>
+              <button class="dpad-btn dpad-left" data-key="ArrowLeft" title="Left">◀</button>
+              <button class="dpad-btn dpad-ok" data-key="Enter" title="Center / OK">OK</button>
+              <button class="dpad-btn dpad-right" data-key="ArrowRight" title="Right">▶</button>
+              <button class="dpad-btn dpad-down" data-key="ArrowDown" title="Down">▼</button>
+            </div>
+            <button class="key softkey-btn" data-key="SoftRight" title="SoftRight (F2)">R</button>
+          </div>
+
+          <div class="call-row">
+            <button class="key call-btn" data-key="Enter" title="Call / Select">📞</button>
+            <button class="key back-btn" data-key="Backspace" title="Back / End (Esc)">BACK</button>
+          </div>
+
+          <div class="num-grid">
+            <button class="key num-btn" data-key="1">1 <span>Indices</span></button>
+            <button class="key num-btn" data-key="2">2 <span>Movers</span></button>
+            <button class="key num-btn" data-key="3">3 <span>Watch</span></button>
+            <button class="key num-btn" data-key="4">4 <span>Search</span></button>
+            <button class="key num-btn" data-key="5">5</button>
+            <button class="key num-btn" data-key="6">6</button>
+            <button class="key num-btn" data-key="7">7</button>
+            <button class="key num-btn" data-key="8">8</button>
+            <button class="key num-btn" data-key="9">9</button>
+            <button class="key num-btn" data-key="*">* <span>Watch</span></button>
+            <button class="key num-btn" data-key="0">0</button>
+            <button class="key num-btn" data-key="#">#</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Live Debugger & Tools -->
+    <div class="debug-column">
+      <div class="debug-header">
+        <div>
+          <h1>NSE India KaiOS Debugger</h1>
+          <p class="subtitle">Keyboard: Arrow Keys, Enter, F1 (SoftLeft), F2 (SoftRight), Esc (Back), 1-4 (Tabs), * (Watchlist)</p>
+        </div>
+        <div class="debug-actions">
+          <button id="btn-reload" class="btn">Reload App</button>
+          <button id="btn-clear-storage" class="btn btn-warn">Reset Storage</button>
+          <button id="btn-clear-logs" class="btn">Clear Logs</button>
+        </div>
+      </div>
+
+      <div class="debug-cards">
+        <div class="card">
+          <div class="card-title">Endpoints &amp; Packaging</div>
+          <div class="mono-row"><span>App URL:</span> <code>http://localhost:3000/app/</code></div>
+          <div class="mono-row"><span>API Proxy:</span> <code>http://localhost:3000/api/indices</code></div>
+          <div class="mono-row"><span>Build ZIP:</span> <code>npm run package</code></div>
+          <div class="mono-row"><span>ADB Debug:</span> <code>./scripts/debug-adb.sh</code></div>
+        </div>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-header">
+          <span>Live Event &amp; Network Inspector</span>
+          <span id="log-count" class="log-count">0 events</span>
+        </div>
+        <div id="debug-log" class="debug-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="emulator.js"></script>
+</body>
+</html>

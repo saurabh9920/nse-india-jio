@@ -1,0 +1,24 @@
+{
+  "name": "nse-india-kaios",
+  "version": "1.0.0",
+  "description": "NSE India Stock Market App for JioPhone / KaiOS with local NSE proxy, JioPhone simulator, and ADB debugging tools",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "emulator:real": "bash scripts/run-real-emulator.sh",
+    "package": "node scripts/package-kaios.js",
+    "test": "node tests/app.test.js"
+  },
+  "keywords": [
+    "kaios",
+    "jiophone",
+    "nse",
+    "india",
+    "stocks",
+    "nifty50"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
