@@ -747,8 +747,8 @@
       ) {
         return;
       }
-      e.preventDefault();
       if (state.optionsOpen || state.detailItem) {
+        e.preventDefault();
         handleSoftRight();
       }
       return;
